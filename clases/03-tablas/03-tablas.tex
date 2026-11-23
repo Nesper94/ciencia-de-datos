@@ -1,0 +1,285 @@
+\documentclass[11pt, aspectratio=169]{beamer}
+\usepackage[style=authoryear-icomp, backend=biber]{biblatex}
+\usetheme{jcar}
+
+%\includeonlyframes{a} % Para compilar solo en la que se está trabajando
+
+%\addbibresource{refs.bib}
+
+\renewcommand{\arraystretch}{1.5}
+
+\begin{document}
+\author[Juan C. Arboleda Rivera]{Juan Camilo Arboleda Rivera}
+\title{Tablas de datos}
+%\subtitle{}
+%\titlegraphic{\includegraphics[width=2cm]{udea}}
+\institute[U. de A.]{Instituto de Biología\\
+  Facultad de Ciencias Exactas y Naturales\\
+  Universidad de Antioquia\\
+  juan.arboleda2@udea.edu.co}
+\date{v: \today}
+%\subject{}
+
+\begin{frame}[plain]
+  \maketitle
+\end{frame}
+
+\begin{frame}
+ \frametitle{Contenidos}
+ \tableofcontents
+\end{frame}
+
+\section{Formatos}
+
+\begin{frame}
+[label=a]
+{}{}
+ \centering \Large
+ La mayoría de formatos usados para almacenar datos tabulares están basados
+ en \textbf{Texto plano}
+% \includegraphics[height=.85\textheight]{}
+\end{frame}
+
+\begin{frame}
+[label=a]
+{Ventajas del texto plano}{}
+ \centering
+ \begin{itemize}[<+->] \itemsep 1.5em
+ \item \textbf{Simplicidad:} contiene únicamente caracteres, sin estilos,
+ imágenes ni elementos complejos.
+ \item \textbf{Compatibilidad:} prácticamente cualquier sistema operativo,
+ programa o dispositivo puede abrirlo.
+ \item \textbf{Ligereza:} ocupa muy poco espacio y se puede transmitir
+ rápidamente.
+ \item \textbf{Facilidad de edición:} puede modificarse con cualquier editor
+ de texto básico.
+ \item \textbf{Portabilidad:} no depende de un programa específico ni de una
+ versión determinada del software.
+ \end{itemize}
+\end{frame}
+
+\begin{frame}
+[label=a]
+{Ventajas del texto plano}{}
+ \centering
+ \begin{itemize}[<+->] \itemsep 1.5em
+  \item \textbf{Durabilidad:} es menos vulnerable a que un cambio de
+  programa haga que el documento deje de ser legible.
+  \item \textbf{Facilidad para automatizar:} los programas pueden leer,
+  procesar y modificar texto plano con facilidad.
+  \item \textbf{Búsqueda sencilla:} permite localizar y manipular palabras o
+  patrones de manera eficiente.
+  \item \textbf{Menos problemas de formato:} evita incompatibilidades de
+  fuentes, márgenes, imágenes o estilos.
+ \end{itemize}
+\end{frame}
+
+\begin{frame}
+[label=a]
+{Formatos}{}
+ \centering \Large
+ CSV\\~\\
+ Comma Separated Values
+%	\includegraphics[width=\linewidth]{}
+\end{frame}
+
+\begin{frame}
+[label=a]
+{}{}
+ \centering \Large
+ TSV\\~\\
+ Tab Separated Values
+% \includegraphics[height=.85\textheight]{}
+\end{frame}
+
+\begin{frame}
+[label=a]
+{}{}
+ \centering \Large
+ JSON\\
+ JavaScript Object Notation\\~\\
+ \includegraphics[height=.65\textheight]{json.png}
+\end{frame}
+
+\section{Tidy data}
+
+\begin{frame}
+[label=a]
+{}{}
+ \begin{columns}
+  \column{.5\linewidth} \centering
+
+   Avistamientos de \textit{Eretmochelys imbricata}
+   \includegraphics[width=.8\linewidth]{Tortuga_carey.jpg}
+
+   \begin{tabular}{|c|c|c|c|}
+   \hline
+   País & 1990 & 2000 & 2010 \\
+   \hline
+   Colombia & 127 & 243 & 89 \\
+   \hline
+   Perú & 315 & 176 & 402 \\
+   \hline
+   Ecuador & 58 & 291 & 134 \\
+   \hline
+   \end{tabular}\\ \vspace{.2cm}
+
+   \pause
+
+   Datos desordenados
+
+   \pause
+
+  \column{.5\linewidth} \centering
+   \begin{tabular}{|c|c|c|}
+   \hline
+   País & Año & Avistamientos \\
+   \hline
+   Colombia & 1990 & 127 \\
+   \hline
+   Colombia & 2000 & 243 \\
+   \hline
+   Colombia & 2010 & 89 \\
+   \hline
+   Perú & 1990 & 315 \\
+   \hline
+   Perú & 2000 & 176 \\
+   \hline
+   Perú & 2010 & 402 \\
+   \hline
+   Ecuador & 1990 & 58 \\
+   \hline
+   Ecuador & 2000 & 291 \\
+   \hline
+   Ecuador & 2010 & 134 \\
+   \hline
+   \end{tabular}\\ \vspace{.2cm}
+
+   Datos ordenados
+ \end{columns}
+\end{frame}
+
+\begin{frame}
+[label=a]
+{}{}
+ \centering
+ \includegraphics[width=\linewidth]{multiple-names.png}
+\end{frame}
+
+\begin{frame}
+[label=a]
+{}{}
+ \centering \Large
+ ¿Hay algún problema con esta tabla de datos?\\~\\
+ \begin{tabular}{|c|c|c|}
+ \hline
+ Especie & Coordenadas & Fecha \\
+ \hline
+ \textit{Nasa triphylla} & 6.25° N, 75.56° O & 02/28/1828 \\
+ \hline
+ \textit{Chelonia mydas} & 6.2250, -77.4050 & 1948-04-09 \\
+ \hline
+ \end{tabular}
+\end{frame}
+
+\begin{frame}
+[label=a]
+{Tidy data}{}
+ \centering
+ \includegraphics[width=\linewidth]{tidy-1.png}\\
+ En unos datos ordenados:
+ \begin{itemize}
+ \item Cada variable está en una columna independiente
+ \item Cada fila corresponde a una sola observación
+ \item Cada celda es una sola medida
+ \end{itemize}
+\end{frame}
+
+\begin{frame}
+[label=a]
+{}{}
+ \centering
+ \includegraphics[height=.85\textheight]{tabla-excel.png}
+\end{frame}
+
+\begin{frame}
+[label=a]
+{¿Por qué es importante usar Tidy data?}{}
+ \centering
+ \begin{itemize}[<+->]
+ \item \textbf{Facilita el análisis:} herramientas como R, Python, Excel o
+ SQL pueden trabajar con los datos de forma más sencilla.
+ \item \textbf{Reduce errores:} una estructura uniforme evita confusiones al
+ interpretar los datos.
+ \item \textbf{Permite automatizar procesos:} es más fácil aplicar filtros,
+ cálculos, gráficos y modelos estadísticos.
+ \item \textbf{Facilita la visualización:} los datos pueden utilizarse
+ directamente para crear gráficos y tablas.
+ \item \textbf{Hace que los datos sean reutilizables:} otras personas pueden
+ entender y trabajar con ellos sin tener que reorganizarlos primero.
+ \end{itemize}
+\end{frame}
+
+\section{Operaciones comunes con tablas}
+
+\begin{frame}
+[label=a]
+{Filtrar datos}{}
+ \centering
+ \includegraphics[height=.85\textheight]{filter-dataframe.png}
+\end{frame}
+
+\begin{frame}
+[label=a]
+{Group by}{}
+ \centering
+ Agrupa los datos según el factor que determinemos\\
+ \includegraphics[width=\linewidth]{groupby.png}
+\end{frame}
+
+\begin{frame}
+[label=a]
+{Inner join}{}
+ \centering
+ Une dos tablas basado en una columna en común\\ \vspace{.2cm}
+ \includegraphics[height=.75\textheight]{inner-join.png}
+\end{frame}
+
+\begin{frame}
+[label=a]
+{Left join}{}
+ \centering
+ \includegraphics[height=.85\textheight]{left-join.png}
+\end{frame}
+
+\begin{frame}
+[label=a]
+{Right join}{}
+ \centering
+ \includegraphics[height=.85\textheight]{right-outer-join-operation.png}
+\end{frame}
+
+\begin{frame}
+[label=a]
+{Full Outer Join}{}
+ \centering
+ También conocido como \textit{Full join} o \textit{Outer join}\\
+ \includegraphics[height=.75\textheight]{full-outer-join2.png}
+\end{frame}
+
+\section{Introducción a Python}
+
+\begin{frame}
+[label=a]
+{}{}
+ \centering
+ \includegraphics[height=.85\textheight]{data-science-with-python.jpg}
+\end{frame}
+
+%\appendix
+%\AtNextBibliography{\footnotesize}
+%\begin{frame}[plain, allowframebreaks]{Bibliografía}{}
+% \bibitemsep 1em
+% \printbibliography[heading=none]
+%\end{frame}
+\end{document}
