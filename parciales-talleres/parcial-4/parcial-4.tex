@@ -1,0 +1,185 @@
+\documentclass[letter, 10pt]{exam}
+\usepackage[utf8]{inputenc}
+ \usepackage[margin=2cm]{geometry}
+\usepackage[spanish]{babel}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{siunitx}
+\graphicspath{{imgs/}}
+
+\decimalpoint
+\sisetup{
+ output-decimal-marker = {.}
+}
+
+\newcommand{\fecha}{26 de Noviembre, 2026}
+\newcommand{\nombrecurso}{Ciencia de datos}
+\newcommand{\nombreparcial}{Parcial 4}
+
+\pagestyle{headandfoot}
+\runningheadrule
+\firstpageheader{\nombrecurso}{\nombreparcial}{\fecha}
+\runningheader{\nombrecurso}
+{\nombreparcial}
+{\fecha}
+\firstpagefooter{}{Página \thepage\ de \numpages}{}
+\runningfooter{}{Página \thepage\ de \numpages}{}
+
+\begin{document}
+
+ \begin{center}
+  \textsc{Universidad de Antioquia\\
+   Facultad de Ciencias Exactas y Naturales, Instituto de Biología\\}
+  \nombreparcial \ - \nombrecurso\\
+  Docente: Juan Camilo Arboleda Rivera\\
+ \end{center}
+
+ \vspace{5mm}
+ \makebox[.9\textwidth]{Nombre completo:\enspace\hrulefill}
+ \vspace{5mm}
+
+ Todas las preguntas deben tener una respuesta escrita, sin embargo puede
+ hacer diagramas y dibujos si lo requiere para hacerse entender mejor. Si
+ necesita más espacio para responder puede usar el espacio al final del
+ examen. \textbf{\emph{Lea muy bien cada pregunta}}, cuando termine de
+ responder vuelva a leer las preguntas y sus respuestas. Cualquier intento o
+ sospecha de fraude hará que su calificación sea cero.
+
+\begin{questions}
+
+\question ¿Cuál es la diferencia entre un parámetro y un estadístico?
+\fillwithlines{2cm}
+
+\question Un grupo de investigadores desea evaluar si la humedad relativa
+afecta la tasa de crecimiento de una especie de frailejón.
+
+\begin{parts}
+ \item Formule la hipótesis nula ($H_0$).
+ \item Formule la hipótesis alternativa ($H_1$).
+ \item Identifique la variable independiente y la
+ variable dependiente.
+\end{parts}
+\fillwithlines{4cm}
+
+\question En un estudio sobre el efecto de un contaminante en el crecimiento
+de algas, los investigadores obtuvieron un valor de $p=0.032$. Si el nivel
+de significancia establecido fue $\alpha=0.05$:
+
+\begin{parts}
+ \item ¿Cuál es la decisión respecto a la hipótesis nula?
+ \item ¿Cómo se interpreta este resultado desde
+ el punto de vista estadístico?
+ \item ¿Qué conclusión biológica podría plantearse?
+ \item ¿Es correcto afirmar que existe un 96.8\%
+ de probabilidad de que la hipótesis alternativa
+ sea verdadera? Justifique.
+\end{parts}
+
+\fillwithlines{4cm}
+
+\question Un investigador crió un grupo de 20 libélulas de la especie
+\textit{Argia medularis} a \qty{20}{\degreeCelsius}, y a otro grupo de
+20 libélulas a \qty{25}{\degreeCelsius} para estudiar los posibles efectos
+del calentamiento global sobre su morfología, luego midió el tamaño de los
+adultos obteniendo los siguientes resultados:
+
+$ \bar{x}_{\qty{20}{\degreeCelsius}} = \qty{2.9}{cm} $\\
+$ \bar{x}_{\qty{25}{\degreeCelsius}} = \qty{2.6}{cm} $
+
+¿A partir de estos datos se puede concluir que las altas temperaturas hacen
+que las libélulas tengan un menor tamaño? ¿Sí o no y por qué?
+\fillwithlines{4cm}
+
+\question En un experimento sobre el efecto de un suplemento nutricional en
+el crecimiento bacteriano se obtiene un valor de $ p = 0.12 $, utilizando un
+nivel de significancia de $ \alpha = 0.05 $.
+
+\begin{parts}
+ \item ¿Cuál es la decisión estadística?
+ \item ¿Puede afirmarse que el suplemento no tiene ningún efecto sobre el
+ crecimiento bacteriano?
+\end{parts}
+\fillwithlines{3cm}
+
+\question ¿En qué consiste la técnica de Bootstrap?
+\fillwithlines{3cm}
+
+\question ¿Qué es una distribución de Bootstrap?
+\fillwithlines{3cm}
+
+\question En una investigación se pesaron 36 chuchas de agua
+(\textit{Chironectes minimus}), dando un valor promedio de 690~g. La
+desviación estándar del peso de las chuchas es de 40~g. Calcule el error
+estándar de la media.
+
+\vspace{3cm}
+
+\question ¿Qué significa el error estándar de la media obtenido en el
+ejercicio anterior?
+\fillwithlines{2cm}
+
+\question ¿Qué quiere decir que un intervalo de confianza sea del 99\%?
+\fillwithlines{3cm}
+
+\question Un grupo de biólogos desea estimar el crecimiento promedio de un
+hongo del género \textit{Psilocybe} bajo condiciones controladas de
+temperatura y humedad.
+
+Para ello, seleccionaron 10 cultivos del hongo y, después de 72 horas de
+incubación, midieron el diámetro de crecimiento de cada colonia (en
+milímetros), obteniendo los siguientes resultados:
+
+$ \bar{x} = 26.5 \text{ mm} $, y $ s = 2.1 \text{ mm} $
+
+Calcule el intervalo de confianza del 99 \% para la media poblacional del
+diámetro de crecimiento.
+\vspace{3cm}
+
+\question ¿Qué requisitos debe cumplir una muestra para ser considerada una
+muestra de bootstrap?
+\fillwithlines{3cm}
+
+\question ¿Cuáles son los principales coeficientes usados para medir
+correlación?
+\fillwithlines{1cm}
+
+\question ¿Qué diferencias existen entre los principales métodos para medir
+correlación?
+\fillwithlines{3cm}
+
+\question ¿En qué consiste la paradoja de Simpson?
+\fillwithlines{3cm}
+
+\question En un estudio sobre ecología microbiana se midió la diversidad de
+especies de microorganismos a diferentes temperaturas. Al calcular un
+coeficiente de correlación, este dio un valor cercano a cero, con un $ p =
+0.42 $. ¿Quiere esto decir que hay o no relación entre temperatura y
+diversidad de microorganismos? Explique detalladamente su respuesta.
+\fillwithlines{4cm}
+
+\uplevel{Las polillas del género \textit{Myrmecopsis} se mimetizan con
+avispas. Un grupo de biólogos interesados en estudiar este mimetismo
+hicieron experimentos con modelos de diferente grado de semejanza a una
+avispa para ver qué tanto eran atacados por depredadores como las aves. En
+este experimento calcularon la correlación entre el grado de semejanza, el
+cual clasificaron como bajo, medio y alto, y el número de ataques que
+recibía el modelo, obteniendo un coeficiente de correlación de Spearman de
+-0.95, y un $ p = 0.42 $.}
+
+\question ¿Por qué cree que el grupo de biólogos decidió calcular el
+coeficiente de correlación de Spearman y no otro coeficiente?
+\fillwithlines{3cm}
+
+\question ¿Qué se puede concluir del resultado del análisis? ¿Puede
+establecerse una relación entre el grado de similitud de los modelos y el
+número de ataques por depredadores con este experimento?
+\fillwithlines{3cm}
+
+\end{questions}
+
+\begin{figure}[t]
+ \includegraphics[width=.9\linewidth]{tabla-t-student.png}
+ \caption{Tabla t de Student}
+\end{figure}
+
+\end{document}
