@@ -1,4 +1,6 @@
 info/
+*.html
+ciencia-de-datos-bak/
 
 # Jupyter Notebook
 .ipynb_checkpoints
