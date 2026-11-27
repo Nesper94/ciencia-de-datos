@@ -1,4 +1,4 @@
-\documentclass[letter, 10pt]{exam}
+\documentclass[letter, 10pt, addpoints]{exam}
 \usepackage[utf8]{inputenc}
  \usepackage[margin=2cm]{geometry}
 \usepackage[spanish]{babel}
@@ -12,7 +12,7 @@
  output-decimal-marker = {.}
 }
 
-\newcommand{\fecha}{26 de Noviembre, 2026}
+\newcommand{\fecha}{30 de Noviembre, 2026}
 \newcommand{\nombrecurso}{Ciencia de datos}
 \newcommand{\nombreparcial}{Parcial 4}
 
@@ -24,6 +24,17 @@
 {\fecha}
 \firstpagefooter{}{Página \thepage\ de \numpages}{}
 \runningfooter{}{Página \thepage\ de \numpages}{}
+
+% Configuración de los puntos
+\pointpoints{Punto}{Puntos}
+
+% Para crear una función que cambie los puntos por defecto de cada pregunta
+\NewDocumentCommand{\defaultpoints}{m}{%
+ \DeclareCommandCopy\oldQuestion\question
+ \RenewDocumentCommand{\question}{O{#1}}{%
+  \oldQuestion[##1]%
+ }%
+}
 
 \begin{document}
 
@@ -46,6 +57,8 @@
  sospecha de fraude hará que su calificación sea cero.
 
 \begin{questions}
+
+\defaultpoints{5}
 
 \question ¿Cuál es la diferencia entre un parámetro y un estadístico?
 \fillwithlines{2cm}
@@ -86,12 +99,12 @@ adultos obteniendo los siguientes resultados:
 $ \bar{x}_{\qty{20}{\degreeCelsius}} = \qty{2.9}{cm} $\\
 $ \bar{x}_{\qty{25}{\degreeCelsius}} = \qty{2.6}{cm} $
 
-¿A partir de estos datos se puede concluir que las altas temperaturas hacen
-que las libélulas tengan un menor tamaño? ¿Sí o no y por qué?
+¿A partir de estos datos se puede concluir que hay una relación entre la
+temperatura y el tamaño de las libélulas? ¿Sí o no y por qué?
 \fillwithlines{4cm}
 
 \question En un experimento sobre el efecto de un suplemento nutricional en
-el crecimiento bacteriano se obtiene un valor de $ p = 0.12 $, utilizando un
+el crecimiento bacteriano se obtiene un valor $ p = 0.12 $, utilizando un
 nivel de significancia de $ \alpha = 0.05 $.
 
 \begin{parts}
@@ -118,9 +131,6 @@ estándar de la media.
 ejercicio anterior?
 \fillwithlines{2cm}
 
-\question ¿Qué quiere decir que un intervalo de confianza sea del 99\%?
-\fillwithlines{3cm}
-
 \question Un grupo de biólogos desea estimar el crecimiento promedio de un
 hongo del género \textit{Psilocybe} bajo condiciones controladas de
 temperatura y humedad.
@@ -135,6 +145,9 @@ Calcule el intervalo de confianza del 99 \% para la media poblacional del
 diámetro de crecimiento.
 \vspace{3cm}
 
+\question ¿Qué quiere decir que un intervalo de confianza sea del 99\%?
+\fillwithlines{3cm}
+
 \question ¿Qué requisitos debe cumplir una muestra para ser considerada una
 muestra de bootstrap?
 \fillwithlines{3cm}
@@ -143,8 +156,8 @@ muestra de bootstrap?
 correlación?
 \fillwithlines{1cm}
 
-\question ¿Qué diferencias existen entre los principales métodos para medir
-correlación?
+\question ¿Mencione por lo menos \emph{dos} diferencias entre los
+principales métodos para medir correlación?
 \fillwithlines{3cm}
 
 \question ¿En qué consiste la paradoja de Simpson?
@@ -172,14 +185,26 @@ coeficiente de correlación de Spearman y no otro coeficiente?
 
 \question ¿Qué se puede concluir del resultado del análisis? ¿Puede
 establecerse una relación entre el grado de similitud de los modelos y el
-número de ataques por depredadores con este experimento?
+número de ataques por depredadores con este experimento? Explique
+detalladamente su respuesta.
 \fillwithlines{3cm}
 
 \end{questions}
 
-\begin{figure}[t]
+\begin{figure}[!h]
  \includegraphics[width=.9\linewidth]{tabla-t-student.png}
  \caption{Tabla t de Student}
 \end{figure}
+
+\vfill
+
+\begin{center}
+ \hqword{Pregunta:}
+ \hpgword{Página:}
+ \hpword{Puntos:}
+ \hsword{Puntaje obtenido:}
+ \setlength{\doublerulesep}{0.25cm}
+ \gradetable[h][pages]
+\end{center}
 
 \end{document}
